@@ -147,10 +147,12 @@
     }
     .chapter-bridge p {
       font-family: var(--font-serif);
-      font-size: clamp(22px, 5.8vw, 28px);
+      font-size: clamp(20px, 5.2vw, 25px);
       font-weight: 600;
       color: #ffdbb8;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+      line-height: 1.65;
+      word-break: keep-all;
       text-shadow: 0 3px 20px rgba(0,0,0,0.92);
     }
 
@@ -363,7 +365,7 @@
 
       <!-- 전환 문구 -->
       <div class="chapter-bridge" data-scene="4">
-        <p>개시결정 이후 한 달.</p>
+        <p>시간이 흘러 어느덧 인가결정 이후 한 달…</p>
       </div>
 
       <!-- 4번 씬 텍스트 -->
@@ -638,7 +640,6 @@
       if (sceneId === pendingScene && sceneSwitchTimer) return;
       pendingScene = sceneId;
       if (sceneSwitchTimer) clearTimeout(sceneSwitchTimer);
-      // 빠른 스크롤 시 잦은 컷 교체를 막고 한 박자 늦게 스르륵 전환
       sceneSwitchTimer = setTimeout(() => {
         sceneSwitchTimer = null;
         applyBackdropScene(pendingScene);
