@@ -78,15 +78,72 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    .scene-gap { width: 100%; height: 140px; background-color: var(--bg-dark); position: relative; z-index: 5; }
+    /* 화면에 고정되는 단일 배경 무대 (스크롤에 따라 절대 딸려 올라가지 않음) */
+    .stage-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: var(--stable-vh);
+      background-color: var(--bg-dark);
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+      transform: translateZ(0);
+      transition: opacity 0.9s ease;
+    }
+
+    .stage-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transform: scale(1.04) translateZ(0);
+      opacity: 0;
+      transition: opacity 1.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
+    }
+    .stage-bg.is-active { opacity: 1; }
+
+    .stage-tint {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(180deg, #0b0d12 0%, rgba(11,13,18,0.44) 18%, rgba(11,13,18,0.46) 78%, #0b0d12 100%);
+      transition: background 1.6s ease;
+    }
+    .stage-tint[data-scene="2"] { background: linear-gradient(180deg, #0b0d12 0%, rgba(16,18,24,0.52) 18%, rgba(16,18,24,0.48) 78%, #0b0d12 100%); }
+    .stage-tint[data-scene="3"] { background: linear-gradient(180deg, #0b0d12 0%, rgba(28,16,12,0.48) 18%, rgba(28,16,12,0.46) 78%, #0b0d12 100%); }
+    .stage-tint[data-scene="4"] { background: linear-gradient(180deg, #0b0d12 0%, rgba(14,22,36,0.42) 18%, rgba(14,22,36,0.42) 78%, #0b0d12 100%); }
+    .stage-tint[data-scene="5"] { background: linear-gradient(180deg, #0b0d12 0%, rgba(24,18,12,0.44) 18%, rgba(24,18,12,0.46) 78%, #0b0d12 100%); }
+
+    .stage-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* 스크롤되는 글자 트랙 */
+    .story-foreground {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+    }
+
+    .story-track {
+      padding: 0 28px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .scene-gap { width: 100%; height: 150px; }
 
     .chapter-bridge {
       width: 100%;
-      padding: 120px 24px;
-      background-color: var(--bg-dark);
+      padding: 135px 24px;
       text-align: center;
-      position: relative;
-      z-index: 5;
     }
     .chapter-bridge p {
       font-family: var(--font-serif);
@@ -94,33 +151,25 @@
       font-weight: 600;
       color: #ffdbb8;
       letter-spacing: 0.04em;
-      text-shadow: 0 3px 20px rgba(0,0,0,0.85);
+      text-shadow: 0 3px 20px rgba(0,0,0,0.92);
     }
 
-    .story-scene { position: relative; width: 100%; background-color: var(--bg-dark); }
-
-    .story-scene::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 4;
-      opacity: 0.045;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    .step {
+      min-height: calc(var(--stable-vh) * 0.78);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translate3d(0, 32px, 0);
+      transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1);
     }
-
-    .bg-sticky { position: sticky; top: 0; width: 100%; height: var(--stable-vh); overflow: hidden; z-index: 1; transform: translateZ(0); }
-    .bg-image { width: 100%; height: 100%; background-size: cover; background-position: center center; background-repeat: no-repeat; transform: scale(1.04) translateZ(0); }
-    .bg-overlay { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-    .overlay-scene1 { background: linear-gradient(180deg, #0b0d12 0%, rgba(11,13,18,0.44) 18%, rgba(11,13,18,0.44) 78%, #0b0d12 100%); }
-    .overlay-scene2 { background: linear-gradient(180deg, #0b0d12 0%, rgba(16,18,24,0.52) 18%, rgba(16,18,24,0.48) 78%, #0b0d12 100%); }
-    .overlay-scene3 { background: linear-gradient(180deg, #0b0d12 0%, rgba(28,16,12,0.48) 18%, rgba(28,16,12,0.46) 78%, #0b0d12 100%); }
-    .overlay-scene4 { background: linear-gradient(180deg, #0b0d12 0%, rgba(14,22,36,0.42) 18%, rgba(14,22,36,0.42) 78%, #0b0d12 100%); }
-    .overlay-scene5 { background: linear-gradient(180deg, #0b0d12 0%, rgba(24,18,12,0.44) 18%, rgba(24,18,12,0.46) 78%, #0b0d12 100%); }
-
-    .story-track { position: relative; z-index: 3; margin-top: calc(-1 * var(--stable-vh)); padding: 0 28px; max-width: 540px; margin-left: auto; margin-right: auto; }
-    .step { min-height: calc(var(--stable-vh) * 0.72); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; opacity: 0; transform: translate3d(0, 32px, 0); transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1); }
-    .step.hero-step { min-height: calc(var(--stable-vh) * 0.92); justify-content: space-between; padding: calc(var(--stable-vh) * 0.18) 0 calc(var(--stable-vh) * 0.1); }
+    .step.hero-step {
+      min-height: calc(var(--stable-vh) * 0.95);
+      justify-content: space-between;
+      padding: calc(var(--stable-vh) * 0.18) 0 calc(var(--stable-vh) * 0.1);
+    }
     .step.visible { opacity: 1; transform: translate3d(0, 0, 0); }
     .disperse-target { width: 100%; will-change: opacity, transform; }
 
@@ -197,7 +246,6 @@
     .feature-card h4 { font-size: 13.5px; font-weight: 700; color: var(--point-navy); margin-bottom: 3px; }
     .feature-card p { font-size: 12.5px; color: #545e6a; line-height: 1.48; }
 
-    /* 히든 박스 내부: 지역에서 이룸의 평가 + 당근 후기 캡처 */
     .trust-card { background: rgba(255,255,255,0.94); border: 1px solid #e4ded4; border-radius: 16px; padding: 20px 16px; }
     .trust-head { margin-bottom: 12px; }
     .trust-head strong { display: block; font-family: var(--font-serif); font-size: 15px; color: var(--point-navy); margin-bottom: 4px; }
@@ -211,7 +259,6 @@
     .trust-meaning { font-size: 13px; line-height: 1.62; color: #2f3844; background: #faf8f5; border-left: 3px solid var(--point-orange); padding: 10px 12px; border-radius: 0 10px 10px 0; word-break: keep-all; }
     .trust-meaning strong { color: var(--point-navy); }
 
-    /* 히든 박스 가장 하단 문의 버튼 */
     .inner-cta-btn {
       display: flex;
       align-items: center;
@@ -235,14 +282,22 @@
 </head>
 <body>
 
-  <!-- 1번 씬: 도입 (1.png) -->
-  <section class="story-scene">
-    <div class="bg-sticky">
-      <div class="bg-image" style="background-image: url('1.png');"></div>
-      <div class="bg-overlay overlay-scene1"></div>
-    </div>
-    <div class="story-track">
-      <div class="step hero-step visible">
+  <!-- 고정 배경 무대: 스크롤해도 따라 올라가지 않고 문맥(scene 1~5)에 맞춰 느리게 크로스페이드 -->
+  <div class="stage-backdrop" aria-hidden="true">
+    <div class="stage-bg is-active" data-scene="1" style="background-image: url('1.png');"></div>
+    <div class="stage-bg" data-scene="2" style="background-image: url('2.png');"></div>
+    <div class="stage-bg" data-scene="3" style="background-image: url('3.png');"></div>
+    <div class="stage-bg" data-scene="4" style="background-image: url('4.png');"></div>
+    <div class="stage-bg" data-scene="5" style="background-image: url('5.png');"></div>
+    <div class="stage-tint" data-scene="1"></div>
+    <div class="stage-grain"></div>
+  </div>
+
+  <!-- 스크롤되는 글자 레이어 -->
+  <div class="story-foreground">
+    <section class="story-track" id="storyTop">
+      <!-- 1번 씬 텍스트 -->
+      <div class="step hero-step visible" data-scene="1">
         <div class="disperse-target">
           <p class="meta-tag-large">
             김현철 52세,<br />
@@ -252,7 +307,7 @@
         </div>
         <div class="scroll-hint">천천히 아래로 내려보세요 ↓</div>
       </div>
-      <div class="step">
+      <div class="step" data-scene="1">
         <div class="float-text disperse-target">
           <span class="line">은퇴 이후를 준비해도 모자랄 시간인데</span>
           <span class="line">현실을 감당하기도 벅찬 하루하루….</span>
@@ -260,19 +315,11 @@
           <span class="line">오래도 버텼습니다.</span>
         </div>
       </div>
-    </div>
-  </section>
 
-  <div class="scene-gap"></div>
+      <div class="scene-gap"></div>
 
-  <!-- 2번 씬: 고립 · 학비 · 병원비 · 소진 (2.png) -->
-  <section class="story-scene">
-    <div class="bg-sticky">
-      <div class="bg-image" style="background-image: url('2.png');"></div>
-      <div class="bg-overlay overlay-scene2"></div>
-    </div>
-    <div class="story-track">
-      <div class="step">
+      <!-- 2번 씬 텍스트 -->
+      <div class="step" data-scene="2">
         <div class="float-text disperse-target">
           <span class="line">사람은 많은데</span>
           <span class="line">내 사정을 꺼낼 곳은 없었습니다.</span>
@@ -281,39 +328,31 @@
           <span class="line accent">빌릴 만한 곳은 다 빌렸습니다.</span>
         </div>
       </div>
-      <div class="step">
+      <div class="step" data-scene="2">
         <div class="float-text disperse-target">
           <span class="line">애들은 크면서 학비가 늘고,</span>
           <span class="line">부모님 병원비까지 겹치자</span>
           <span class="line accent small-gap">손대지 말아야 할 빚까지….</span>
         </div>
       </div>
-    </div>
-  </section>
 
-  <div class="scene-gap"></div>
+      <div class="scene-gap"></div>
 
-  <!-- 3번 씬: 골목 하소연 · 문의 한 줄 · 문자와 통화 (3.png) -->
-  <section class="story-scene">
-    <div class="bg-sticky">
-      <div class="bg-image" style="background-image: url('3.png');"></div>
-      <div class="bg-overlay overlay-scene3"></div>
-    </div>
-    <div class="story-track">
-      <div class="step">
+      <!-- 3번 씬 텍스트 -->
+      <div class="step" data-scene="3">
         <div class="float-text disperse-target">
           <span class="line">이대로 끝날 수도 있겠다는</span>
           <span class="line">두려움에 몸서리치던 밤.</span>
           <span class="line small-gap">술만 마시며 속을 삭이다가</span>
         </div>
       </div>
-      <div class="step">
+      <div class="step" data-scene="3">
         <div class="float-text disperse-target">
           <span class="line accent">그날 술김에 남긴 문의 한 줄.</span>
           <span class="line small-gap">그 사소함이 두려움을 끝내주었어요.</span>
         </div>
       </div>
-      <div class="step">
+      <div class="step" data-scene="3">
         <div class="float-text disperse-target">
           <span class="line">상담 요청 다음 날 남겨진 문자 한 통.</span>
           <span class="line quote small-gap">“김현철 님, 남겨진 상담 요청하셨죠?”</span>
@@ -321,54 +360,38 @@
           <span class="line accent">용기 내서 전화 통화를 했습니다.</span>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 3번과 4번 씬 사이 전환 문구 -->
-  <div class="chapter-bridge">
-    <p>개시결정 이후 한 달.</p>
-  </div>
+      <!-- 전환 문구 -->
+      <div class="chapter-bridge" data-scene="4">
+        <p>개시결정 이후 한 달.</p>
+      </div>
 
-  <!-- 4번 씬: 귀가 · 통닭 봉투 (4.png) -->
-  <section class="story-scene">
-    <div class="bg-sticky">
-      <div class="bg-image" style="background-image: url('4.png');"></div>
-      <div class="bg-overlay overlay-scene4"></div>
-    </div>
-    <div class="story-track">
-      <div class="step">
+      <!-- 4번 씬 텍스트 -->
+      <div class="step" data-scene="4">
         <div class="float-text disperse-target">
           <span class="line accent">퇴근길에 통닭을 샀습니다.</span>
           <span class="line">이제야 내 일상이 보입니다.</span>
         </div>
       </div>
-      <div class="step">
+      <div class="step" data-scene="4">
         <div class="float-text disperse-target">
           <span class="line">그날 내린 선택 덕분에</span>
           <span class="line">집으로 향하는 발걸음이</span>
           <span class="line accent">한결 가벼워졌습니다.</span>
         </div>
       </div>
-    </div>
-  </section>
 
-  <div class="scene-gap"></div>
+      <div class="scene-gap"></div>
 
-  <!-- 5번 씬: 식탁 앞 · 사는 맛 + 마무리 독백 (5.png) -->
-  <section class="story-scene">
-    <div class="bg-sticky">
-      <div class="bg-image" style="background-image: url('5.png');"></div>
-      <div class="bg-overlay overlay-scene5"></div>
-    </div>
-    <div class="story-track">
-      <div class="step">
+      <!-- 5번 씬 텍스트 -->
+      <div class="step" data-scene="5">
         <div class="float-text disperse-target">
           <span class="line">요즘은 아들이</span>
           <span class="line accent">통닭을 제일 좋아합니다.</span>
           <span class="line extra-gap accent">이제야 비로소 사는 맛이 납니다.</span>
         </div>
       </div>
-      <div class="step">
+      <div class="step" data-scene="5">
         <div class="float-text disperse-target">
           <span class="line">한 달 전 나와 같은 상황이라면,</span>
           <span class="line">당장 큰 결심을 하지 않으셔도 됩니다.</span>
@@ -378,136 +401,136 @@
           <span class="line">한심할 정도로요….</span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CTA & 신뢰 영역 -->
-  <section class="cta-section" id="consult-form">
-    <div class="cta-inner">
-      <div class="cta-header">
-        <h2>혼자 끌어안지 않으셔도 됩니다.</h2>
-        <p>급하게 결정하지 않으셔도 괜찮아요.<br />편하신 이름과 번호만 남겨두시면 조용히 여쭤볼게요.</p>
-      </div>
+    <!-- CTA & 신뢰 영역 -->
+    <section class="cta-section" id="consult-form">
+      <div class="cta-inner">
+        <div class="cta-header">
+          <h2>혼자 끌어안지 않으셔도 됩니다.</h2>
+          <p>급하게 결정하지 않으셔도 괜찮아요.<br />편하신 이름과 번호만 남겨두시면 조용히 여쭤볼게요.</p>
+        </div>
 
-      <div class="form-card">
-        <form id="eroomLeadForm" action="https://formspree.io/f/xdeerkvn" method="POST">
-          <input type="hidden" name="_subject" value="[이룸 법률사무소] 김현철 스토리·개인회생 비공개 상담 신청" />
-          <input type="hidden" id="utmSource" name="utm_source" value="" />
-          <input type="hidden" id="utmMedium" name="utm_medium" value="" />
-          <input type="hidden" id="utmCampaign" name="utm_campaign" value="" />
-          <input type="hidden" id="utmContent" name="utm_content" value="" />
-          <input type="hidden" id="utmTerm" name="utm_term" value="" />
-          <input type="hidden" id="fbclidField" name="fbclid" value="" />
-          <input type="hidden" id="landingReferrer" name="referrer" value="" />
+        <div class="form-card">
+          <form id="eroomLeadForm" action="https://formspree.io/f/xdeerkvn" method="POST">
+            <input type="hidden" name="_subject" value="[이룸 법률사무소] 김현철 스토리·개인회생 비공개 상담 신청" />
+            <input type="hidden" id="utmSource" name="utm_source" value="" />
+            <input type="hidden" id="utmMedium" name="utm_medium" value="" />
+            <input type="hidden" id="utmCampaign" name="utm_campaign" value="" />
+            <input type="hidden" id="utmContent" name="utm_content" value="" />
+            <input type="hidden" id="utmTerm" name="utm_term" value="" />
+            <input type="hidden" id="fbclidField" name="fbclid" value="" />
+            <input type="hidden" id="landingReferrer" name="referrer" value="" />
 
-          <div class="form-group">
-            <label for="name">성함</label>
-            <input type="text" id="name" name="name" placeholder="예: 김OO (가명 가능)" required />
-          </div>
-          <div class="form-group">
-            <label for="phone">연락처</label>
-            <input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required />
-          </div>
-          <div class="form-group">
-            <label for="debt">대략적인 채무 금액</label>
-            <select id="debt" name="debt" required>
-              <option value="" disabled selected>선택해 주세요</option>
-              <option value="1,000만~3,000만 원">1,000만 ~ 3,000만 원</option>
-              <option value="3,000만~5,000만 원">3,000만 ~ 5,000만 원</option>
-              <option value="5,000만~1억 원">5,000만 ~ 1억 원</option>
-              <option value="1억 원 이상">1억 원 이상</option>
-            </select>
-          </div>
+            <div class="form-group">
+              <label for="name">성함</label>
+              <input type="text" id="name" name="name" placeholder="예: 김OO (가명 가능)" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">연락처</label>
+              <input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required />
+            </div>
+            <div class="form-group">
+              <label for="debt">대략적인 채무 금액</label>
+              <select id="debt" name="debt" required>
+                <option value="" disabled selected>선택해 주세요</option>
+                <option value="1,000만~3,000만 원">1,000만 ~ 3,000만 원</option>
+                <option value="3,000만~5,000만 원">3,000만 ~ 5,000만 원</option>
+                <option value="5,000만~1억 원">5,000만 ~ 1억 원</option>
+                <option value="1억 원 이상">1억 원 이상</option>
+              </select>
+            </div>
 
-          <label class="agree-row">
-            <input type="checkbox" id="privacyAgree" name="privacyAgree" value="동의" required />
-            <span>[필수] 상담 안내를 위한 개인정보 수집·이용에 동의합니다.</span>
-          </label>
+            <label class="agree-row">
+              <input type="checkbox" id="privacyAgree" name="privacyAgree" value="동의" required />
+              <span>[필수] 상담 안내를 위한 개인정보 수집·이용에 동의합니다.</span>
+            </label>
 
-          <label class="agree-row kakao-row">
-            <input type="checkbox" id="kakaoPrefer" name="kakaoPrefer" value="카카오톡으로 먼저 문의 희망" />
-            <span>카카오톡으로 먼저 문의하기 (전화 대신 카톡 안내 희망)</span>
-          </label>
+            <label class="agree-row kakao-row">
+              <input type="checkbox" id="kakaoPrefer" name="kakaoPrefer" value="카카오톡으로 먼저 문의 희망" />
+              <span>카카오톡으로 먼저 문의하기 (전화 대신 카톡 안내 희망)</span>
+            </label>
 
-          <button type="submit" id="submitBtn" class="submit-btn">조용히 가능 여부만 문의하기</button>
-          <div class="form-status" id="formStatus" role="status"></div>
+            <button type="submit" id="submitBtn" class="submit-btn">조용히 가능 여부만 문의하기</button>
+            <div class="form-status" id="formStatus" role="status"></div>
 
-          <p class="privacy-note">
-            접수 후 <strong>담당자가 비밀리에 연락</strong>드립니다.<br />
-            단순 조회 신청은 신용점수에 아무런 영향을 주지 않습니다.
-          </p>
-        </form>
-      </div>
+            <p class="privacy-note">
+              접수 후 <strong>담당자가 비밀리에 연락</strong>드립니다.<br />
+              단순 조회 신청은 신용점수에 아무런 영향을 주지 않습니다.
+            </p>
+          </form>
+        </div>
 
-      <div class="accordion-container" id="infoAccordion">
-        <button type="button" class="accordion-trigger" onclick="toggleAccordion()">
-          <span>이룸법률사무소가 궁금하시면 클릭</span>
-          <span class="icon-arrow">▼</span>
-        </button>
-        <div class="accordion-content" id="accordionContent">
-          <div class="accordion-inner">
-            <div class="accordion-inner-bg" aria-hidden="true"></div>
-            <div class="accordion-body">
-              <div class="office-meta">
-                <div><strong>위치:</strong> 거제동 법원 바로 앞</div>
-                <div><strong>대표:</strong> 장혜승 대표변호사</div>
-                <div><strong>연락처:</strong> <a href="tel:1533-0560" class="phone-track-link">1533-0560</a> (비공개 상담 접수)</div>
-                <div><strong>실적:</strong> 법원 앞 10년 이상 운영 · 누적 회생 진행 1,100건 이상</div>
-              </div>
-
-              <p class="section-mini-title">이룸만의 특화 서비스</p>
-              <div class="feature-grid">
-                <div class="feature-card">
-                  <h4>채권자 연락 대신 응대</h4>
-                  <p>채권자 독촉 연락은 사무실로 돌려 대신 받아드립니다.</p>
+        <div class="accordion-container" id="infoAccordion">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion()">
+            <span>이룸법률사무소가 궁금하시면 클릭</span>
+            <span class="icon-arrow">▼</span>
+          </button>
+          <div class="accordion-content" id="accordionContent">
+            <div class="accordion-inner">
+              <div class="accordion-inner-bg" aria-hidden="true"></div>
+              <div class="accordion-body">
+                <div class="office-meta">
+                  <div><strong>위치:</strong> 거제동 법원 바로 앞</div>
+                  <div><strong>대표:</strong> 장혜승 대표변호사</div>
+                  <div><strong>연락처:</strong> <a href="tel:1533-0560" class="phone-track-link">1533-0560</a> (비공개 상담 접수)</div>
+                  <div><strong>실적:</strong> 법원 앞 10년 이상 운영 · 누적 회생 진행 1,100건 이상</div>
                 </div>
-                <div class="feature-card">
-                  <h4>법원 앞 직접 접수·진행</h4>
-                  <p>우편 접수로 며칠~몇 주 밀리는 지연을 줄이려 법원 앞에서 직접 진행합니다.</p>
-                </div>
-                <div class="feature-card">
-                  <h4>수임료 분납 진행</h4>
-                  <p>채무로 힘든 의뢰인의 사정을 고려해 수임료는 분납으로 진행합니다.</p>
-                </div>
-              </div>
 
-              <p class="section-mini-title">지역에서 이룸의 평가</p>
-              <div class="trust-card">
-                <div class="trust-head">
-                  <strong>거제동 지역 주민이 먼저 확인한 곳</strong>
-                  <p>오랜 밀착 대응으로 쌓아온 사업자인증·단골·후기 기록입니다.</p>
-                </div>
-                <span class="capture-badge">당근 비즈프로필 화면 캡처본</span>
-                <div class="trust-stack">
-                  <div class="trust-item">
-                    <div class="trust-shot"><img src="당근1.jpg" alt="이룸법률사무소 당근 사업자인증 및 단골 1,039명 캡처" /></div>
-                    <p class="trust-meaning">
-                      법률 서비스에서 <strong>당근 단골 1,039명</strong>은 정말 보기 드문 숫자입니다. 동네 이웃들이 꾸준히 믿고 찾았다는 확실한 증거입니다.
-                    </p>
+                <p class="section-mini-title">이룸만의 특화 서비스</p>
+                <div class="feature-grid">
+                  <div class="feature-card">
+                    <h4>채권자 연락 대신 응대</h4>
+                    <p>채권자 독촉 연락은 사무실로 돌려 대신 받아드립니다.</p>
                   </div>
-                  <div class="trust-item">
-                    <div class="trust-shot"><img src="당근2.jpg" alt="이룸법률사무소 당근 후기 92건 별점 4.7 캡처" /></div>
-                    <p class="trust-meaning">
-                      냉정한 동네 후기 속에서 <strong>92명 참여·별점 4.7점</strong>을 지켜낸 기록! 한두 번의 우연이 아니라, 끝까지 책임진 실력만이 만들 수 있는 점수입니다.
-                    </p>
+                  <div class="feature-card">
+                    <h4>법원 앞 직접 접수·진행</h4>
+                    <p>우편 접수로 며칠~몇 주 밀리는 지연을 줄이려 법원 앞에서 직접 진행합니다.</p>
+                  </div>
+                  <div class="feature-card">
+                    <h4>수임료 분납 진행</h4>
+                    <p>채무로 힘든 의뢰인의 사정을 고려해 수임료는 분납으로 진행합니다.</p>
                   </div>
                 </div>
-                <p class="capture-note">* 위 이미지는 실제 당근 화면을 캡처한 자료로, 클릭되지 않습니다.</p>
-              </div>
 
-              <a href="#consult-form" class="inner-cta-btn">조용히 가능 여부만 문의하기</a>
+                <p class="section-mini-title">지역에서 이룸의 평가</p>
+                <div class="trust-card">
+                  <div class="trust-head">
+                    <strong>거제동 지역 주민이 먼저 확인한 곳</strong>
+                    <p>오랜 밀착 대응으로 쌓아온 사업자인증·단골·후기 기록입니다.</p>
+                  </div>
+                  <span class="capture-badge">당근 비즈프로필 화면 캡처본</span>
+                  <div class="trust-stack">
+                    <div class="trust-item">
+                      <div class="trust-shot"><img src="당근1.jpg" alt="이룸법률사무소 당근 사업자인증 및 단골 1,039명 캡처" /></div>
+                      <p class="trust-meaning">
+                        법률 서비스에서 <strong>당근 단골 1,039명</strong>은 정말 보기 드문 숫자입니다. 동네 이웃들이 꾸준히 믿고 찾았다는 확실한 증거입니다.
+                      </p>
+                    </div>
+                    <div class="trust-item">
+                      <div class="trust-shot"><img src="당근2.jpg" alt="이룸법률사무소 당근 후기 92건 별점 4.7 캡처" /></div>
+                      <p class="trust-meaning">
+                        냉정한 동네 후기 속에서 <strong>92명 참여·별점 4.7점</strong>을 지켜낸 기록! 한두 번의 우연이 아니라, 끝까지 책임진 실력만이 만들 수 있는 점수입니다.
+                      </p>
+                    </div>
+                  </div>
+                  <p class="capture-note">* 위 이미지는 실제 당근 화면을 캡처한 자료로, 클릭되지 않습니다.</p>
+                </div>
+
+                <a href="#consult-form" class="inner-cta-btn">조용히 가능 여부만 문의하기</a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="footer-brand">
-        <strong>이룸법률사무소</strong> · 대표변호사 장혜승 · <a href="tel:1533-0560" class="phone-track-link">1533-0560</a><br />
-        부산광역시 연제구 법원남로15번길 9, 3층 (거제동, 덕원빌딩)<br />
-        * 위 사연은 실제 사례를 바탕으로 각색되었으며, 결과는 개인별 사건에 따라 달라질 수 있습니다.
+        <div class="footer-brand">
+          <strong>이룸법률사무소</strong> · 대표변호사 장혜승 · <a href="tel:1533-0560" class="phone-track-link">1533-0560</a><br />
+          부산광역시 연제구 법원남로15번길 9, 3층 (거제동, 덕원빌딩)<br />
+          * 위 사연은 실제 사례를 바탕으로 각색되었으며, 결과는 개인별 사건에 따라 달라질 수 있습니다.
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <script>
     (function syncShareMeta() {
@@ -583,14 +606,6 @@
     }
     lockStableViewportHeight();
 
-    window.addEventListener("resize", () => {
-      if (window.innerWidth !== lastWidth) {
-        lastWidth = window.innerWidth;
-        lockStableViewportHeight();
-        updateSandDisperse();
-      }
-    }, { passive: true });
-
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add("visible"); });
     }, { root: null, rootMargin: "-8% 0px -8% 0px", threshold: 0.15 });
@@ -600,7 +615,65 @@
     });
 
     const disperseTargets = document.querySelectorAll(".disperse-target");
+    const sceneBlocks = Array.from(document.querySelectorAll(".step[data-scene], .chapter-bridge[data-scene]"));
+    const backdropLayers = Array.from(document.querySelectorAll(".stage-bg[data-scene]"));
+    const backdropTint = document.querySelector(".stage-tint");
+    const ctaSection = document.getElementById("consult-form");
+    let currentScene = "1";
+    let pendingScene = "1";
+    let sceneSwitchTimer = null;
     let ticking = false;
+
+    function applyBackdropScene(sceneId) {
+      if (currentScene === sceneId) return;
+      currentScene = sceneId;
+      backdropLayers.forEach((layer) => {
+        layer.classList.toggle("is-active", layer.dataset.scene === sceneId);
+      });
+      if (backdropTint) backdropTint.dataset.scene = sceneId;
+    }
+
+    function scheduleBackdropScene(sceneId) {
+      if (sceneId === currentScene && !sceneSwitchTimer) return;
+      if (sceneId === pendingScene && sceneSwitchTimer) return;
+      pendingScene = sceneId;
+      if (sceneSwitchTimer) clearTimeout(sceneSwitchTimer);
+      // 빠른 스크롤 시 잦은 컷 교체를 막고 한 박자 늦게 스르륵 전환
+      sceneSwitchTimer = setTimeout(() => {
+        sceneSwitchTimer = null;
+        applyBackdropScene(pendingScene);
+      }, 240);
+    }
+
+    function updateSceneCrossfade() {
+      const vh = stableHeight || window.innerHeight;
+      const focusY = vh * 0.48;
+
+      if (ctaSection) {
+        const ctaTop = ctaSection.getBoundingClientRect().top;
+        const backdrop = document.querySelector(".stage-backdrop");
+        if (backdrop) {
+          const hideRatio = Math.max(0, Math.min(1, ctaTop / (vh * 0.42)));
+          backdrop.style.opacity = hideRatio.toFixed(3);
+        }
+      }
+
+      let bestScene = currentScene;
+      let bestDist = Infinity;
+
+      sceneBlocks.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > vh) return;
+        const center = rect.top + rect.height * 0.5;
+        const dist = Math.abs(center - focusY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestScene = el.dataset.scene || bestScene;
+        }
+      });
+
+      scheduleBackdropScene(bestScene);
+    }
 
     function updateSandDisperse() {
       const startY = stableHeight * 0.28;
@@ -618,16 +691,33 @@
         el.style.opacity = (1 - eased).toFixed(3);
         el.style.transform = `translate3d(0, ${-(eased * 18).toFixed(1)}px, 0)`;
       });
+    }
+
+    function onScrollFrame() {
+      updateSandDisperse();
+      updateSceneCrossfade();
       ticking = false;
     }
 
+    window.addEventListener("resize", () => {
+      if (window.innerWidth !== lastWidth) {
+        lastWidth = window.innerWidth;
+        lockStableViewportHeight();
+        updateSandDisperse();
+        updateSceneCrossfade();
+        syncAccordionHeight();
+      }
+    }, { passive: true });
+
     window.addEventListener("scroll", () => {
       if (!ticking) {
-        window.requestAnimationFrame(updateSandDisperse);
+        window.requestAnimationFrame(onScrollFrame);
         ticking = true;
       }
     }, { passive: true });
+
     updateSandDisperse();
+    updateSceneCrossfade();
 
     function syncAccordionHeight() {
       const container = document.getElementById("infoAccordion");
