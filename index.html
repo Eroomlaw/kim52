@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>김현철(52세), 개인회생 인가 한 달 차의 기록 | 이룸법률사무소</title>
-  <meta name="description" content="수입은 고정인데 학비와 부모님 병원비에 무너졌던 52세 가장의 기록. 그날 술김에 눌러본 상담 요청으로 되찾은 일상." />
+  <title>김현철(52세), 개인회생 한 달 차의 기록 | 이룸법률사무소</title>
+  <meta name="description" content="월급은 제자리인데 나갈 돈만 늘어나는 날들. 김현철(52세)의 개인회생 한 달 차 기록과 비공개 상담 안내." />
 
   <!-- URL 공유 미리보기 (Open Graph & Twitter Card) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="이룸법률사무소" />
   <meta property="og:locale" content="ko_KR" />
-  <meta property="og:title" content="김현철(52세), 개인회생 인가 한 달 차의 기록 | 이룸법률사무소" />
-  <meta property="og:description" content="수입은 고정인데 학비와 부모님 병원비에 무너졌던 52세 가장의 기록. 비공개로 가능 여부를 확인해 보세요." />
+  <meta property="og:title" content="김현철(52세), 개인회생 한 달 차의 기록 | 이룸법률사무소" />
+  <meta property="og:description" content="월급은 제자리인데 나갈 돈만 늘어나는 날들. 내 조건에서 어떤 길이 열릴지 조용히 확인해 보세요." />
   <meta property="og:image" content="1.png" />
   <meta property="og:image:secure_url" content="1.png" />
   <meta property="og:image:type" content="image/png" />
@@ -19,8 +19,8 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="김현철 52세 개인회생 한 달 차 기록 배경 이미지" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="김현철(52세), 개인회생 인가 한 달 차의 기록 | 이룸법률사무소" />
-  <meta name="twitter:description" content="수입은 고정인데 학비와 부모님 병원비에 무너졌던 52세 가장의 기록. 비공개로 가능 여부를 확인해 보세요." />
+  <meta name="twitter:title" content="김현철(52세), 개인회생 한 달 차의 기록 | 이룸법률사무소" />
+  <meta name="twitter:description" content="월급은 제자리인데 나갈 돈만 늘어나는 날들. 내 조건에서 어떤 길이 열릴지 조용히 확인해 보세요." />
   <meta name="twitter:image" content="1.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -79,6 +79,25 @@
     }
 
     .scene-gap { width: 100%; height: 140px; background-color: var(--bg-dark); position: relative; z-index: 5; }
+
+    /* 3번과 4번 씬 사이 전환 문구 섹션 */
+    .chapter-bridge {
+      width: 100%;
+      padding: 120px 24px;
+      background-color: var(--bg-dark);
+      text-align: center;
+      position: relative;
+      z-index: 5;
+    }
+    .chapter-bridge p {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 5.8vw, 28px);
+      font-weight: 600;
+      color: #ffdbb8;
+      letter-spacing: 0.04em;
+      text-shadow: 0 3px 20px rgba(0,0,0,0.85);
+    }
+
     .story-scene { position: relative; width: 100%; background-color: var(--bg-dark); }
 
     .story-scene::after {
@@ -98,7 +117,7 @@
     .overlay-scene2 { background: linear-gradient(180deg, #0b0d12 0%, rgba(16,18,24,0.52) 18%, rgba(16,18,24,0.48) 78%, #0b0d12 100%); }
     .overlay-scene3 { background: linear-gradient(180deg, #0b0d12 0%, rgba(28,16,12,0.48) 18%, rgba(28,16,12,0.46) 78%, #0b0d12 100%); }
     .overlay-scene4 { background: linear-gradient(180deg, #0b0d12 0%, rgba(14,22,36,0.42) 18%, rgba(14,22,36,0.42) 78%, #0b0d12 100%); }
-    .overlay-scene5 { background: linear-gradient(180deg, #0b0d12 0%, rgba(24,18,12,0.38) 18%, rgba(24,18,12,0.42) 78%, #0b0d12 100%); }
+    .overlay-scene5 { background: linear-gradient(180deg, #0b0d12 0%, rgba(24,18,12,0.44) 18%, rgba(24,18,12,0.46) 78%, #0b0d12 100%); }
 
     .story-track { position: relative; z-index: 3; margin-top: calc(-1 * var(--stable-vh)); padding: 0 28px; max-width: 540px; margin-left: auto; margin-right: auto; }
     .step { min-height: calc(var(--stable-vh) * 0.72); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; opacity: 0; transform: translate3d(0, 32px, 0); transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1); }
@@ -130,7 +149,7 @@
     .float-text { font-family: var(--font-serif); font-size: clamp(19.5px, 5.2vw, 25px); line-height: 1.85; word-break: keep-all; }
     .float-text .accent { color: #ffdbb8; font-weight: 600; }
     .float-text .small-gap { margin-top: 22px; }
-    .float-text .large-gap { margin-top: 48px; }
+    .float-text .extra-gap { margin-top: 84px; }
     .scroll-hint { font-size: 13px; color: rgba(255,255,255,0.82); animation: floatUpDown 2.2s ease-in-out infinite; }
     @keyframes floatUpDown { 0%,100% { transform: translate3d(0,0,0); opacity: 0.6; } 50% { transform: translate3d(0,8px,0); opacity: 1; } }
 
@@ -142,21 +161,6 @@
       padding: 120px 20px 64px;
     }
     .cta-inner { max-width: 480px; margin: 0 auto; }
-
-    .bridge-card {
-      background: #ffffff;
-      border-left: 4px solid var(--point-navy);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 24px;
-      box-shadow: 0 8px 24px rgba(20,34,56,0.06);
-      font-family: var(--font-serif);
-      font-size: 14.5px;
-      line-height: 1.72;
-      color: #263140;
-      word-break: keep-all;
-    }
-    .bridge-card strong { color: var(--point-navy); }
 
     .cta-header { text-align: center; margin-bottom: 28px; }
     .cta-header h2 { font-family: var(--font-serif); font-size: 23.5px; line-height: 1.54; color: var(--point-navy); margin-bottom: 10px; word-break: keep-all; }
@@ -214,7 +218,7 @@
 </head>
 <body>
 
-  <!-- 1번 씬: 언덕 위 가장의 첫 숨 (1.png) -->
+  <!-- 1번 씬: 도입 (1.png) -->
   <section class="story-scene">
     <div class="bg-sticky">
       <div class="bg-image" style="background-image: url('1.png');"></div>
@@ -227,16 +231,14 @@
             김현철 52세,<br />
             개인회생 한 달 차
           </p>
-          <h1 class="serif-title">수입은 그대로인데<br />마음만 먼저 무너지던 날들</h1>
+          <h1 class="serif-title">월급은 제자리인데<br />나갈 돈만 늘어나는 날들</h1>
         </div>
         <div class="scroll-hint">천천히 아래로 내려보세요 ↓</div>
       </div>
       <div class="step">
         <div class="float-text disperse-target">
-          <span class="line">가장이라는 이름으로</span>
-          <span class="line">얼마나 더 버텨야 할지</span>
-          <span class="line small-gap">언덕 위에서 내려다보던</span>
-          <span class="line">그날이 아직도 생생합니다.</span>
+          <span class="line">그 무게를 혼자 짊어지고</span>
+          <span class="line">오래도 버텼습니다.</span>
         </div>
       </div>
     </div>
@@ -244,7 +246,7 @@
 
   <div class="scene-gap"></div>
 
-  <!-- 2번 씬: 인파 속 고립 & 학비·병원비 무게 (2.png) -->
+  <!-- 2번 씬: 고립 · 학비 · 병원비 (2.png) -->
   <section class="story-scene">
     <div class="bg-sticky">
       <div class="bg-image" style="background-image: url('2.png');"></div>
@@ -253,15 +255,15 @@
     <div class="story-track">
       <div class="step">
         <div class="float-text disperse-target">
-          <span class="line">사람은 많은데,</span>
-          <span class="line">내 사정을 털어놓을 곳은 없었습니다.</span>
+          <span class="line">사람은 많은데</span>
+          <span class="line">내 사정을 꺼낼 곳은 없었습니다.</span>
         </div>
       </div>
       <div class="step">
         <div class="float-text disperse-target">
-          <span class="line accent">수입은 고정인데 애들은 커서 학비는 쌓이고,</span>
-          <span class="line small-gap">부모님까지 편찮으시다는 소리에</span>
-          <span class="line">털컥, 마음이 주저앉았죠.</span>
+          <span class="line">애들은 크면서 학비가 늘고,</span>
+          <span class="line">부모님 병원비까지 겹치자</span>
+          <span class="line accent small-gap">손대지 말아야 할 빚까지….</span>
         </div>
       </div>
     </div>
@@ -269,7 +271,7 @@
 
   <div class="scene-gap"></div>
 
-  <!-- 3번 씬: 골목 하소연 & 술김에 누른 상담 요청 (3.png) -->
+  <!-- 3번 씬: 골목 하소연 · 문의 한 줄 (3.png) -->
   <section class="story-scene">
     <div class="bg-sticky">
       <div class="bg-image" style="background-image: url('3.png');"></div>
@@ -278,25 +280,26 @@
     <div class="story-track">
       <div class="step">
         <div class="float-text disperse-target">
-          <span class="line">이대로 인생이 끝날 수도 있겠다는</span>
+          <span class="line">이대로 끝날 수도 있겠다는</span>
           <span class="line">두려움에 몸서리치던 밤.</span>
-          <span class="line small-gap">술만 마시며</span>
-          <span class="line">속을 삭이다가</span>
+          <span class="line small-gap">술만 마시며 속을 삭이다가</span>
         </div>
       </div>
       <div class="step">
         <div class="float-text disperse-target">
-          <span class="line accent">그 날 술김에 눌러본 상담 요청..</span>
-          <span class="line small-gap">그 작은 움직임이</span>
-          <span class="line">막다른 골목을 돌려세웠습니다.</span>
+          <span class="line accent">그날 술김에 남긴 문의 한 줄.</span>
+          <span class="line small-gap">그 사소함이 두려움을 끝내주었어요.</span>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="scene-gap"></div>
+  <!-- 3번과 4번 씬 사이 전환 문구 -->
+  <div class="chapter-bridge">
+    <p>개시결정 이후 한 달.</p>
+  </div>
 
-  <!-- 4번 씬: 인가 한 달 차 · 통닭을 든 귀가 (4.png) -->
+  <!-- 4번 씬: 귀가 · 통닭 봉투 (4.png) -->
   <section class="story-scene">
     <div class="bg-sticky">
       <div class="bg-image" style="background-image: url('4.png');"></div>
@@ -305,17 +308,15 @@
     <div class="story-track">
       <div class="step">
         <div class="float-text disperse-target">
-          <span class="line">이제 어느덧</span>
-          <span class="line accent">인가 결정 난 지 한 달. . .</span>
-          <span class="line small-gap">일을 마치고 집으로 가며</span>
-          <span class="line">아들녀석 줄 통닭을 사들고</span>
-          <span class="line">집으로 돌아옵니다.</span>
+          <span class="line accent">퇴근길에 통닭을 샀습니다.</span>
+          <span class="line">이제야 내 일상이 보입니다.</span>
         </div>
       </div>
       <div class="step">
         <div class="float-text disperse-target">
-          <span class="line accent">그때 내가 내린 결론으로</span>
-          <span class="line">되찾은 소중한 일상.</span>
+          <span class="line">그날 내린 선택 덕분에</span>
+          <span class="line">집으로 향하는 발걸음이</span>
+          <span class="line accent">한결 가벼워졌습니다.</span>
         </div>
       </div>
     </div>
@@ -323,7 +324,7 @@
 
   <div class="scene-gap"></div>
 
-  <!-- 5번 씬: 식탁 앞 사는 맛 (5.png) -->
+  <!-- 5번 씬: 식탁 앞 · 사는 맛 + 마무리 독백 (5.png) -->
   <section class="story-scene">
     <div class="bg-sticky">
       <div class="bg-image" style="background-image: url('5.png');"></div>
@@ -332,8 +333,19 @@
     <div class="story-track">
       <div class="step">
         <div class="float-text disperse-target">
-          <span class="line accent">요즘은 아들이 통닭을 제일 좋아합니다.</span>
-          <span class="line large-gap">이제 사는 맛이 납니다.</span>
+          <span class="line">요즘은 아들이</span>
+          <span class="line accent">통닭을 제일 좋아합니다.</span>
+          <span class="line extra-gap accent">이제야 비로소 사는 맛이 납니다.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="float-text disperse-target">
+          <span class="line">한 달 전 나와 같은 상황이라면,</span>
+          <span class="line">당장 큰 결심을 하지 않으셔도 됩니다.</span>
+          <span class="line accent small-gap">개인회생….</span>
+          <span class="line">실제 해보니 별 거 아니더라구요….</span>
+          <span class="line small-gap">괜히 겁먹고 망설였던 제가</span>
+          <span class="line">한심할 정도로요….</span>
         </div>
       </div>
     </div>
@@ -342,11 +354,6 @@
   <!-- CTA & 신뢰 영역 -->
   <section class="cta-section" id="consult-form">
     <div class="cta-inner">
-      <div class="bridge-card">
-        <strong>한 달 전 나와 같은 상황이라면,</strong><br />
-        당장 큰 결심을 하지 않으셔도 됩니다. 내 소득과 가족·병원비 기준에서 어떤 길이 열릴지만 조용히 확인해 보세요.
-      </div>
-
       <div class="cta-header">
         <h2>혼자 끌어안지 않으셔도 됩니다.</h2>
         <p>급하게 결정하지 않으셔도 괜찮아요.<br />편하신 이름과 번호만 남겨두시면 조용히 여쭤볼게요.</p>
