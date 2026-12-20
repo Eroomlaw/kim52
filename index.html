@@ -80,7 +80,7 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    /* 화면에 고정되는 단일 배경 무대 (스크롤에 따라 절대 딸려 올라가지 않음) */
+    /* 화면에 고정되는 단일 배경 무대 */
     .stage-backdrop {
       position: fixed;
       inset: 0;
@@ -128,25 +128,11 @@
     }
 
     /* 스크롤되는 글자 트랙 */
-    .story-foreground {
-      position: relative;
-      z-index: 4;
-      width: 100%;
-    }
-
-    .story-track {
-      padding: 0 28px;
-      max-width: 540px;
-      margin: 0 auto;
-    }
-
+    .story-foreground { position: relative; z-index: 4; width: 100%; }
+    .story-track { padding: 0 28px; max-width: 540px; margin: 0 auto; }
     .scene-gap { width: 100%; height: 150px; }
 
-    .chapter-bridge {
-      width: 100%;
-      padding: 135px 24px;
-      text-align: center;
-    }
+    .chapter-bridge { width: 100%; padding: 135px 24px; text-align: center; }
     .chapter-bridge p {
       font-family: var(--font-serif);
       font-size: clamp(20px, 5.2vw, 25px);
@@ -260,86 +246,68 @@
       cursor: pointer;
     }
 
-    .icon-arrow {
-      font-size: 12px;
-      transition: transform 0.3s ease;
-    }
+    .icon-arrow { font-size: 12px; transition: transform 0.3s ease; }
+    .accordion-container.active .icon-arrow { transform: rotate(180deg); }
 
-    .accordion-container.active .icon-arrow {
-      transform: rotate(180deg);
-    }
-
-    .accordion-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.45s ease;
-    }
-
-    .accordion-inner {
-      padding: 26px 22px 28px;
-      background: var(--paper-bg);
-    }
+    .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.45s ease; }
+    .accordion-inner { padding: 22px 18px 26px; background: var(--paper-bg); }
 
     .letter-head {
       display: flex;
-      align-items: center;
-      gap: 15px;
-      padding-bottom: 20px;
+      align-items: flex-start;
+      gap: 13px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--paper-line);
     }
 
     .lawyer-avatar {
-      width: 72px;
-      height: 86px;
+      width: 82px;
+      aspect-ratio: 4 / 5;
       border-radius: 10px;
       overflow: hidden;
       flex-shrink: 0;
       border: 1px solid #d7cfc2;
       background: #e9e4dc;
     }
+    .lawyer-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 56% 18%; display: block; }
 
-    .lawyer-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 62% 20%;
-      display: block;
-    }
-
+    .letter-intro { min-width: 0; flex: 1; }
     .letter-intro .eyebrow {
-      font-size: 11.5px;
+      font-size: clamp(10.5px, 2.8vw, 11.5px);
       font-weight: 600;
       color: #7c6f60;
       margin-bottom: 4px;
-    }
-
-    .letter-intro h3 {
-      font-family: var(--font-serif);
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--point-navy);
-      line-height: 1.35;
-      margin-bottom: 5px;
-    }
-
-    .letter-intro .sub {
-      font-size: 13px;
-      color: #4a5360;
-      line-height: 1.55;
+      line-height: 1.4;
       word-break: keep-all;
     }
-
+    .letter-intro h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(17.5px, 4.8vw, 20px);
+      font-weight: 700;
+      color: var(--point-navy);
+      line-height: 1.3;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+    .letter-intro .sub {
+      font-size: clamp(11.8px, 3.2vw, 12.8px);
+      color: #4a5360;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
     .letter-intro .record {
       margin-top: 6px;
       font-family: var(--font-serif);
-      font-size: 13px;
+      font-size: clamp(11.8px, 3.2vw, 12.8px);
       font-weight: 700;
       color: var(--point-navy);
+      line-height: 1.4;
+      word-break: keep-all;
     }
 
     .section-title {
-      margin-top: 22px;
-      margin-bottom: 12px;
+      margin-top: 20px;
+      margin-bottom: 10px;
       font-family: var(--font-serif);
       font-size: 13.5px;
       font-weight: 700;
@@ -347,116 +315,44 @@
       letter-spacing: 0.02em;
     }
 
-    .vow-list {
-      border-top: 1px solid var(--paper-line);
-    }
+    .vow-list { border-top: 1px solid var(--paper-line); }
+    .vow-item { padding: 15px 2px; border-bottom: 1px solid var(--paper-line); }
+    .vow-order { display: inline-block; font-family: var(--font-serif); font-size: 12px; font-weight: 700; color: var(--point-orange); margin-bottom: 4px; }
+    .vow-title { font-family: var(--font-serif); font-size: clamp(14.5px, 4vw, 15.5px); font-weight: 700; color: var(--point-navy); line-height: 1.48; margin-bottom: 6px; word-break: keep-all; }
+    .vow-note { font-size: clamp(12.2px, 3.3vw, 13px); color: #4a5360; line-height: 1.62; word-break: keep-all; }
 
-    .vow-item {
-      padding: 16px 2px;
-      border-bottom: 1px solid var(--paper-line);
-    }
-
-    .vow-order {
-      display: inline-block;
-      font-family: var(--font-serif);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--point-orange);
-      margin-bottom: 5px;
-    }
-
-    .vow-title {
-      font-family: var(--font-serif);
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--point-navy);
-      line-height: 1.5;
-      margin-bottom: 6px;
-      word-break: keep-all;
-    }
-
-    .vow-note {
-      font-size: 13px;
-      color: #4a5360;
-      line-height: 1.65;
-      word-break: keep-all;
-    }
-
-    .practice-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 8px;
-    }
-
+    .practice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 6px; }
     .practice-item {
-      padding: 12px 12px;
+      padding: 12px 11px;
       border-top: 2px solid var(--paper-line);
       border-bottom: 1px solid var(--paper-line);
-      background: rgba(255, 255, 255, 0.52);
+      background: rgba(255, 255, 255, 0.58);
     }
-
     .practice-item strong {
       display: block;
       font-family: var(--font-serif);
-      font-size: 13px;
+      font-size: clamp(12px, 3.2vw, 13px);
       font-weight: 700;
       color: var(--point-navy);
       margin-bottom: 4px;
       line-height: 1.35;
-    }
-
-    .practice-item strong::before {
-      content: "· ";
-      color: var(--point-orange);
-      font-weight: 800;
-    }
-
-    .practice-item p {
-      font-size: 12px;
-      color: #4a5360;
-      line-height: 1.55;
       word-break: keep-all;
     }
+    .practice-item strong::before { content: "· "; color: var(--point-orange); font-weight: 800; }
+    .practice-item p { font-size: clamp(11.3px, 3vw, 12px); color: #4a5360; line-height: 1.52; word-break: keep-all; }
 
     .letter-closing {
-      margin-top: 26px;
-      padding: 22px 12px;
+      margin-top: 24px;
+      padding: 20px 10px;
       text-align: center;
       border-top: 1px solid var(--paper-line);
       border-bottom: 1px solid var(--paper-line);
     }
+    .letter-closing .label { font-size: 11.5px; font-weight: 600; color: #7c6f60; margin-bottom: 7px; letter-spacing: 0.04em; }
+    .letter-closing p { font-family: var(--font-serif); font-size: clamp(16.5px, 4.5vw, 19px); font-weight: 700; color: var(--point-navy); line-height: 1.52; word-break: keep-all; }
 
-    .letter-closing .label {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #7c6f60;
-      margin-bottom: 8px;
-      letter-spacing: 0.04em;
-    }
-
-    .letter-closing p {
-      font-family: var(--font-serif);
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--point-navy);
-      line-height: 1.55;
-      word-break: keep-all;
-    }
-
-    .letter-meta {
-      margin-top: 16px;
-      text-align: center;
-      font-size: 12.2px;
-      color: #656e7a;
-      line-height: 1.65;
-    }
-
-    .letter-meta a {
-      color: var(--point-navy);
-      font-weight: 700;
-      text-decoration: none;
-    }
+    .letter-meta { margin-top: 14px; text-align: center; font-size: 12px; color: #656e7a; line-height: 1.65; word-break: keep-all; }
+    .letter-meta a { color: var(--point-navy); font-weight: 700; text-decoration: none; }
 
     .inner-cta-btn {
       display: flex;
@@ -464,7 +360,7 @@
       justify-content: center;
       width: 100%;
       height: 52px;
-      margin-top: 18px;
+      margin-top: 16px;
       border-radius: 14px;
       background: var(--point-orange);
       color: #ffffff;
@@ -474,14 +370,14 @@
       box-shadow: 0 8px 20px rgba(224, 109, 59, 0.24);
     }
 
-    .footer-brand { text-align: center; margin-top: 32px; font-size: 12.5px; line-height: 1.7; color: #7c8491; }
+    .footer-brand { text-align: center; margin-top: 32px; font-size: 12.5px; line-height: 1.7; color: #7c8491; word-break: keep-all; }
     .footer-brand strong { color: var(--point-navy); font-size: 14px; }
     .footer-brand a { color: #5b6470; text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
 
-  <!-- 고정 배경 무대: 스크롤해도 따라 올라가지 않고 문맥(scene 1~5)에 맞춰 느리게 크로스페이드 -->
+  <!-- 고정 배경 무대 -->
   <div class="stage-backdrop" aria-hidden="true">
     <div class="stage-bg is-active" data-scene="1" style="background-image: url('1.png');"></div>
     <div class="stage-bg" data-scene="2" style="background-image: url('2.png');"></div>
@@ -495,7 +391,6 @@
   <!-- 스크롤되는 글자 레이어 -->
   <div class="story-foreground">
     <section class="story-track" id="storyTop">
-      <!-- 1번 씬 텍스트 -->
       <div class="step hero-step visible" data-scene="1">
         <div class="disperse-target">
           <p class="meta-tag-large">
@@ -517,7 +412,6 @@
 
       <div class="scene-gap"></div>
 
-      <!-- 2번 씬 텍스트 -->
       <div class="step" data-scene="2">
         <div class="float-text disperse-target">
           <span class="line">사람은 많은데</span>
@@ -537,7 +431,6 @@
 
       <div class="scene-gap"></div>
 
-      <!-- 3번 씬 텍스트 -->
       <div class="step" data-scene="3">
         <div class="float-text disperse-target">
           <span class="line">이대로 끝날 수도 있겠다는</span>
@@ -560,12 +453,10 @@
         </div>
       </div>
 
-      <!-- 전환 문구 -->
       <div class="chapter-bridge" data-scene="4">
         <p>시간이 흘러 어느덧 인가결정 이후 한 달…</p>
       </div>
 
-      <!-- 4번 씬 텍스트 -->
       <div class="step" data-scene="4">
         <div class="float-text disperse-target">
           <span class="line accent">퇴근길에 통닭을 샀습니다.</span>
@@ -582,7 +473,6 @@
 
       <div class="scene-gap"></div>
 
-      <!-- 5번 씬 텍스트 -->
       <div class="step" data-scene="5">
         <div class="float-text disperse-target">
           <span class="line">요즘은 아들이</span>
@@ -602,7 +492,6 @@
       </div>
     </section>
 
-    <!-- CTA & 신뢰 영역 -->
     <section class="cta-section" id="consult-form">
       <div class="cta-inner">
         <div class="cta-header">
@@ -633,7 +522,7 @@
               <label for="debt">대략적인 채무 금액</label>
               <select id="debt" name="debt" required>
                 <option value="" disabled selected>선택해 주세요</option>
-                <option value="1,000만~3,000만 원">1,000만 ~ 3,000만 원</option>
+                <option value="3,000만 원 미만">3,000만 원 미만 (단순 상담)</option>
                 <option value="3,000만~5,000만 원">3,000만 ~ 5,000만 원</option>
                 <option value="5,000만~1억 원">5,000만 ~ 1억 원</option>
                 <option value="1억 원 이상">1억 원 이상</option>
@@ -674,7 +563,7 @@
                 <div class="letter-intro">
                   <div class="eyebrow">이룸법률사무소 · 대표변호사 장혜승</div>
                   <h3>이룸은 이래요.</h3>
-                  <p class="sub">거제리 법원 근처에서 10년 넘게 자리하고 있어요.</p>
+                  <p class="sub">거제리 법원 근처에서<br />10년 넘게 자리하고 있어요.</p>
                   <p class="record">누적 개인회생 인가 1,200건 이상</p>
                 </div>
               </div>
@@ -933,7 +822,7 @@
       const container = document.getElementById("infoAccordion");
       const content = document.getElementById("accordionContent");
       if (container && content && container.classList.contains("active")) {
-        content.style.maxHeight = (content.scrollHeight + 240) + "px";
+        content.style.maxHeight = (content.scrollHeight + 320) + "px";
       }
     }
 
@@ -946,7 +835,7 @@
         content.style.maxHeight = "0px";
       } else {
         container.classList.add("active");
-        content.style.maxHeight = (content.scrollHeight + 240) + "px";
+        content.style.maxHeight = (content.scrollHeight + 320) + "px";
       }
     }
 
@@ -1003,4 +892,3 @@
   </script>
 </body>
 </html>
-```[cite: 11, 12]
