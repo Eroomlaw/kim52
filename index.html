@@ -23,10 +23,10 @@
   <meta name="twitter:description" content="월급은 제자리인데 나갈 돈만 늘어나는 날들. 내 조건에서 어떤 길이 열릴지 조용히 확인해 보세요." />
   <meta name="twitter:image" content="1.jpg" />
 
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
-  <link href="[https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap)" rel="stylesheet" />
-  <link rel="stylesheet" href="[https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css](https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
 
   <!-- Meta Pixel (이룸법률사무소 실제 운영 픽셀 ID: 1881460773209539) -->
   <script>
@@ -40,7 +40,7 @@
       n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
       t = b.createElement(e); t.async = !0; t.src = v;
       s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
-    })(window, document, "script", "[https://connect.facebook.net/en_US/fbevents.js](https://connect.facebook.net/en_US/fbevents.js)");
+    })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
 
     fbq("init", META_PIXEL_ID);
     fbq("track", "PageView");
@@ -51,7 +51,7 @@
       }
     }
   </script>
-  <noscript><img height="1" width="1" style="display:none" src="[https://www.facebook.com/tr?id=1881460773209539&ev=PageView&noscript=1](https://www.facebook.com/tr?id=1881460773209539&ev=PageView&noscript=1)" /></noscript>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1881460773209539&ev=PageView&noscript=1" /></noscript>
 
   <style>
     :root {
@@ -124,7 +124,7 @@
       inset: 0;
       z-index: 3;
       opacity: 0.045;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='[http://www.w3.org/2000/svg'%3E%3Cfilter](http://www.w3.org/2000/svg'%3E%3Cfilter) id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     /* 스크롤되는 글자 트랙 */
@@ -552,7 +552,7 @@
         </div>
 
         <div class="form-card">
-          <form id="eroomLeadForm" action="[https://formspree.io/f/xdeerkvn](https://formspree.io/f/xdeerkvn)" method="POST">
+          <form id="eroomLeadForm" action="https://formspree.io/f/xdeerkvn" method="POST">
             <input type="hidden" name="_subject" value="[이룸 법률사무소] 김현철 스토리·개인회생 비공개 상담 신청" />
             <input type="hidden" id="utmSource" name="utm_source" value="" />
             <input type="hidden" id="utmMedium" name="utm_medium" value="" />
@@ -956,8 +956,13 @@
             submitBtn.textContent = "조용히 가능 여부만 문의하기";
           }, 3500);
         } else {
+          let detail = "";
+          try {
+            const data = await res.json();
+            detail = data?.error || data?.errors?.[0]?.message || "";
+          } catch (_) {}
           formStatus.className = "form-status is-error-card";
-          formStatus.textContent = "전송 중 문제가 생겼습니다. 1533-0560으로 문의해 주세요.";
+          formStatus.textContent = `전송 중 문제가 생겼습니다 (${res.status}${detail ? `: ${detail}` : ""}). 1533-0560으로 문의해 주세요.`;
           submitBtn.disabled = false;
           submitBtn.textContent = "조용히 가능 여부만 문의하기";
         }
@@ -971,3 +976,4 @@
   </script>
 </body>
 </html>
+```[cite: 3]
