@@ -12,16 +12,16 @@
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content="김현철(52세), 개인회생 한 달 차의 기록 | 이룸법률사무소" />
   <meta property="og:description" content="월급은 제자리인데 나갈 돈만 늘어나는 날들. 내 조건에서 어떤 길이 열릴지 조용히 확인해 보세요." />
-  <meta property="og:image" content="1.png" />
-  <meta property="og:image:secure_url" content="1.png" />
-  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image" content="1.jpg" />
+  <meta property="og:image:secure_url" content="1.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="김현철 52세 개인회생 한 달 차 기록 배경 이미지" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="김현철(52세), 개인회생 한 달 차의 기록 | 이룸법률사무소" />
   <meta name="twitter:description" content="월급은 제자리인데 나갈 돈만 늘어나는 날들. 내 조건에서 어떤 길이 열릴지 조용히 확인해 보세요." />
-  <meta name="twitter:image" content="1.png" />
+  <meta name="twitter:image" content="1.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -311,7 +311,6 @@
       border-bottom: 1px solid var(--paper-line);
     }
 
-    /* 변호사 이미지: 기존 82px -> 약 1/4 확대(103px) */
     .lawyer-avatar {
       width: 103px;
       aspect-ratio: 4 / 5;
@@ -347,7 +346,6 @@
       line-height: 1.5;
       word-break: keep-all;
     }
-    /* 문구 간격: 기존 6px -> 절반(3px) */
     .letter-intro .record {
       margin-top: 3px;
       font-family: var(--font-serif);
@@ -432,11 +430,11 @@
 
   <!-- 고정 배경 무대 -->
   <div class="stage-backdrop" aria-hidden="true">
-    <div class="stage-bg is-active" data-scene="1" style="background-image: url('1.png');"></div>
-    <div class="stage-bg" data-scene="2" style="background-image: url('2.png');"></div>
-    <div class="stage-bg" data-scene="3" style="background-image: url('3.png');"></div>
-    <div class="stage-bg" data-scene="4" style="background-image: url('4.png');"></div>
-    <div class="stage-bg" data-scene="5" style="background-image: url('5.png');"></div>
+    <div class="stage-bg is-active" data-scene="1" style="background-image: url('1.jpg');"></div>
+    <div class="stage-bg" data-scene="2" style="background-image: url('2.jpg');"></div>
+    <div class="stage-bg" data-scene="3" style="background-image: url('3.jpg');"></div>
+    <div class="stage-bg" data-scene="4" style="background-image: url('4.jpg');"></div>
+    <div class="stage-bg" data-scene="5" style="background-image: url('5.jpg');"></div>
     <div class="stage-tint" data-scene="1"></div>
     <div class="stage-grain"></div>
   </div>
@@ -688,7 +686,7 @@
   <script>
     (function syncShareMeta() {
       const canonicalUrl = window.location.origin + window.location.pathname;
-      const absImageUrl = new URL("1.png", window.location.href).href;
+      const absImageUrl = new URL("1.jpg", window.location.href).href;
 
       function ensureMeta(attr, key, content) {
         let el = document.querySelector(`meta[${attr}="${key}"]`);
@@ -712,6 +710,22 @@
       ensureMeta("property", "og:image", absImageUrl);
       ensureMeta("property", "og:image:secure_url", absImageUrl);
       ensureMeta("name", "twitter:image", absImageUrl);
+    })();
+
+    (function preloadSceneImages() {
+      const scenes = ["2.jpg", "3.jpg", "4.jpg", "5.jpg"];
+      const start = () => {
+        scenes.forEach((src) => {
+          const img = new Image();
+          img.decoding = "async";
+          img.src = src;
+        });
+      };
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(start, { timeout: 1200 });
+      } else {
+        window.addEventListener("load", () => setTimeout(start, 300), { once: true });
+      }
     })();
 
     (function captureTrackingParams() {
@@ -794,7 +808,7 @@
       sceneSwitchTimer = setTimeout(() => {
         sceneSwitchTimer = null;
         applyBackdropScene(pendingScene);
-      }, 240);
+      }, 120);
     }
 
     function updateSceneCrossfade() {
